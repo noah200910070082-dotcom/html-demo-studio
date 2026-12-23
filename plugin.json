@@ -1,0 +1,39 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "html-demo-studio",
+  "version": "0.1.15",
+  "description": "Create, refine, preview, and explain self-contained HTML demonstrations with optional design and asset collaboration.",
+  "author": {
+    "name": "HTML 演示工坊"
+  },
+  "keywords": [
+    "html",
+    "css",
+    "javascript",
+    "web demonstrations",
+    "prototyping",
+    "learning"
+  ],
+  "extensions": {
+    "com.openai": {
+      "apps": "./.app.json",
+      "interface": {
+        "displayName": "HTML 演示工坊",
+        "shortDescription": "生成与迭代 HTML 演示",
+        "longDescription": "从自然语言生成和迭代可直接预览的单文件 HTML 演示。支持响应式布局、动效、交互、可访问性检查、简单中文教学，以及按任务语义协作 Figma、Canva 和 MagicPath。",
+        "developerName": "HTML 演示工坊",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write",
+          "Interactive"
+        ],
+        "defaultPrompt": [
+          "生成一个可直接预览的 HTML 演示",
+          "修改当前 HTML 的布局、动效或交互",
+          "检查 HTML 演示并用简单中文解释"
+        ]
+      }
+    }
+  }
+}

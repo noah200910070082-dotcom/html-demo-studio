@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>从一页网页开始 · HTML 演示工坊</title>
+  <!-- Workflow inspiration: Unclecheng-li/AI_Animation, MIT.
+       See references/ppt-workflow.md and references/third-party/ai-animation-LICENSE.txt.
+       This standalone template uses no external fonts, scripts, images or services. -->
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080b16;
+      --surface: #12192c;
+      --text: #f4f7ff;
+      --muted: #b4bfd5;
+      --accent: #93c5fd;
+      --mint: #99f6d3;
+      --line: #52617c;
+      --radius: 24px;
+      --reveal-time: 600ms;
+      --reveal-step: 300ms;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: clamp(16px, 3vw, 40px);
+      background: radial-gradient(ellipse at top right, #192341, var(--bg) 70%);
+      color: var(--text);
+      font-family: system-ui, "Microsoft YaHei", sans-serif;
+      line-height: 1.6;
+    }
+    .shell { width: min(100%, 1100px); margin: auto; }
+    .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; color: var(--muted); }
+    .brand::before { content: ""; width: 24px; height: 3px; background: var(--mint); }
+    .deck { border: 1px solid var(--line); border-radius: var(--radius); overflow: clip; background: var(--surface); scroll-margin-block-start: 8px; }
+    .stage { display: grid; aspect-ratio: 16 / 9; }
+    .slide { grid-area: 1 / 1; padding: clamp(24px, 5vw, 64px); display: flex; flex-direction: column; justify-content: center; gap: 20px; min-width: 0; overflow-wrap: anywhere; }
+    .slide[hidden] { display: none; }
+    .slide a { color: var(--accent); text-underline-offset: .18em; }
+    .slide pre { min-width: 0; max-width: 100%; margin: 0; padding: 16px; overflow-x: auto; white-space: pre; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); font: .9375rem/1.6 ui-monospace, Consolas, monospace; }
+    .eyebrow { color: var(--mint); font: 600 .875rem/1.5 ui-monospace, monospace; letter-spacing: .12em; }
+    h1, h2, p { margin: 0; }
+    h1, h2 { font-size: clamp(1.875rem, 4.6vw, 3.875rem); line-height: 1.18; letter-spacing: -.025em; text-wrap: balance; }
+    h1 span, h2 span { color: var(--accent); }
+    .lead { color: var(--muted); font-size: clamp(1.0625rem, 2vw, 1.4375rem); max-width: 38em; }
+    .diagram { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .tile { padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); }
+    .tile strong { display: block; color: var(--accent); font-size: 1.375rem; }
+    .tile small { color: var(--muted); font-size: .9375rem; }
+    ol.diagram { list-style: none; padding: 0; margin: 0; }
+    .number { color: var(--mint); font-family: ui-monospace, monospace; }
+    .try-it { display: grid; gap: 8px; max-width: 480px; }
+    label { font-weight: 600; }
+    input { width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--text); font: inherit; }
+    .preview { padding-left: 14px; border-left: 3px solid var(--mint); color: var(--mint); overflow-wrap: anywhere; }
+    nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 24px; border-top: 1px solid var(--line); background: var(--bg); }
+    .buttons { display: flex; gap: 10px; flex-wrap: wrap; min-width: 0; }
+    button { min-width: 96px; max-width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; background: var(--surface); color: var(--text); font: 600 .9375rem/1.4 system-ui, sans-serif; cursor: pointer; transition: background-color 160ms; white-space: normal; overflow-wrap: anywhere; }
+    button:hover:not(:disabled) { background: #24334e; }
+    button:disabled { opacity: .45; cursor: default; }
+    :focus-visible { outline: 3px solid var(--mint); outline-offset: 4px; }
+    #page-number { color: var(--muted); font: .9375rem/1.5 ui-monospace, monospace; white-space: nowrap; }
+    .hint { color: var(--muted); font-size: .875rem; margin-top: 16px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+    .is-active .reveal { animation: enter var(--reveal-time) ease-out both; animation-delay: calc(var(--order, 0) * var(--reveal-step)); }
+    @keyframes enter { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+    @media (max-width: 700px), (max-height: 560px) {
+      .stage { aspect-ratio: auto; min-height: 360px; }
+      .slide { padding: 28px 24px; }
+      .diagram { grid-template-columns: 1fr; }
+      nav { flex-wrap: wrap; padding: 16px 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .is-active .reveal { animation: none; opacity: 1; transform: none; }
+      button { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="brand">HTML 演示工坊 / 从一页网页开始</header>
+    <main class="deck" id="deck" tabindex="0" aria-label="三页 Web 入门演示" aria-describedby="keyboard-hint">
+      <div class="stage">
+        <section class="slide is-active" aria-labelledby="slide-1-title">
+          <p class="eyebrow reveal" style="--order: 0">01 / BUILD SOMETHING SMALL</p>
+          <h1 class="reveal" id="slide-1-title" style="--order: 1">先做出来，<br><span>再看懂它。</span></h1>
+          <p class="lead reveal" style="--order: 2">一页网页由三个部分组成。按右方向键，看看它们如何一起工作。</p>
+          <div class="diagram reveal" style="--order: 3" aria-label="网页的三个部分">
+            <div class="tile"><strong>HTML</strong><small>安排内容与结构</small></div>
+            <div class="tile"><strong>CSS</strong><small>决定外观与动效</small></div>
+            <div class="tile"><strong>JavaScript</strong><small>响应每一次操作</small></div>
+          </div>
+        </section>
+        <section class="slide" hidden inert aria-labelledby="slide-2-title">
+          <p class="eyebrow reveal" style="--order: 0">02 / ONE STEP AT A TIME</p>
+          <h2 class="reveal" id="slide-2-title" style="--order: 1">一个操作，<br><span>一条清楚的反馈。</span></h2>
+          <p class="lead reveal" style="--order: 2">点击下一页时，脚本隐藏旧页面、显示新页面，并更新页码。</p>
+          <ol class="diagram reveal" style="--order: 3" aria-label="翻页的三个步骤">
+            <li class="tile"><span class="number">01</span><strong>收到操作</strong><small>按钮或方向键</small></li>
+            <li class="tile"><span class="number">02</span><strong>切换页面</strong><small>只保留当前页</small></li>
+            <li class="tile"><span class="number">03</span><strong>告知结果</strong><small>页码与内容一起变</small></li>
+          </ol>
+        </section>
+        <section class="slide" hidden inert aria-labelledby="slide-3-title">
+          <p class="eyebrow reveal" style="--order: 0">03 / YOUR FIRST INTERACTION</p>
+          <h2 class="reveal" id="slide-3-title" style="--order: 1">改一个词，<br><span>马上看见变化。</span></h2>
+          <p class="lead reveal" style="--order: 2">在输入框里，方向键用来移动光标。离开输入框后，它们才用来翻页。</p>
+          <div class="try-it reveal" style="--order: 3">
+            <label for="demo-title">你的演示标题</label>
+            <input id="demo-title" type="text" value="我的第一个 HTML 演示" maxlength="60">
+            <output class="preview" id="title-preview" for="demo-title">我的第一个 HTML 演示</output>
+          </div>
+        </section>
+      </div>
+      <nav aria-label="演示翻页">
+        <div class="buttons">
+          <button id="previous" type="button" disabled>上一页</button>
+          <button id="next" type="button">下一页</button>
+        </div>
+        <span id="page-number">01 / 03</span>
+      </nav>
+      <p class="sr-only" id="slide-status" role="status" aria-live="polite" aria-atomic="true"></p>
+    </main>
+    <p class="hint" id="keyboard-hint">点击演示区域后使用 ← → 翻页，Home / End 跳到首末页。也可用 Tab 和 Enter 操作按钮。</p>
+    <noscript><p>请启用 JavaScript 来翻页。当前显示第一页。</p></noscript>
+  </div>
+  <script>
+    (() => {
+      const deck = document.querySelector('#deck');
+      const slides = [...deck.querySelectorAll('.slide')];
+      const previous = deck.querySelector('#previous');
+      const next = deck.querySelector('#next');
+      const number = deck.querySelector('#page-number');
+      const status = deck.querySelector('#slide-status');
+      const input = deck.querySelector('#demo-title');
+      const preview = deck.querySelector('#title-preview');
+      let current = 0;
+
+      function showSlide(index, announce = true) {
+        const target = Math.max(0, Math.min(index, slides.length - 1));
+        const changed = target !== current;
+        const oldSlide = slides[current];
+        const focusNeedsMoving = oldSlide.contains(document.activeElement)
+          || (target === 0 && document.activeElement === previous)
+          || (target === slides.length - 1 && document.activeElement === next);
+        slides.forEach((slide, i) => {
+          slide.hidden = i !== target;
+          slide.inert = i !== target;
+          slide.classList.toggle('is-active', i === target);
+        });
+        current = target;
+        previous.disabled = current === 0;
+        next.disabled = current === slides.length - 1;
+        number.textContent = `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+        if (announce) status.textContent = `第 ${current + 1} 页，共 ${slides.length} 页：${slides[current].querySelector('h1, h2').textContent}`;
+        // A long slide can leave the next title above the viewport.
+        const needsScroll = announce && changed && deck.getBoundingClientRect().top < 0;
+        if (focusNeedsMoving || needsScroll) deck.focus({ preventScroll: true });
+        if (needsScroll) deck.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+
+      previous.addEventListener('click', () => showSlide(current - 1));
+      next.addEventListener('click', () => showSlide(current + 1));
+      deck.addEventListener('keydown', event => {
+        if (event.defaultPrevented || event.repeat || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        // Let focused controls and composite widgets handle their own navigation keys.
+        if (event.target.closest('input, textarea, select, pre[tabindex], [data-deck-keys="off"], [role="region"][tabindex], [contenteditable]:not([contenteditable="false"]), [role="textbox"], [role="slider"], [role="spinbutton"], [role="tablist"], [role="listbox"], [role="menu"], [role="tree"], [role="grid"], [role="radiogroup"], [role="combobox"]')) return;
+        const targets = { ArrowRight: current + 1, ArrowLeft: current - 1, Home: 0, End: slides.length - 1 };
+        if (!(event.key in targets)) return;
+        event.preventDefault();
+        if (targets[event.key] !== current) showSlide(targets[event.key]);
+      });
+      // This teaching module is optional when replacing the example slides.
+      if (input && preview) {
+        input.addEventListener('input', () => {
+          preview.textContent = input.value.trim() || '输入一个标题，看看它如何变化';
+        });
+      }
+      showSlide(0, false);
+    })();
+  </script>
+</body>
+</html>
