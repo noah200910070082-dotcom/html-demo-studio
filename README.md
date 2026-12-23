@@ -2,7 +2,7 @@
 
 一套用於製作、檢查和講解互動 HTML 的 Codex 技能。可建立單頁演示，也附有可用鍵盤翻頁的簡報模板。
 
-[技能說明](skills/html-demo-workflow/SKILL.md) · [簡報模板原始碼](skills/html-demo-workflow/assets/ppt-starter.html) · [示例作品 生活中的化學](https://noah200910070082-dotcom.github.io/chemistry-in-daily-life/)
+[開啟模板演示](https://noah200910070082-dotcom.github.io/html-demo-studio/skills/html-demo-workflow/assets/ppt-starter.html) · [技能說明](skills/html-demo-workflow/SKILL.md) · [簡報模板原始碼](skills/html-demo-workflow/assets/ppt-starter.html) · [示例作品 生活中的化學](https://noah200910070082-dotcom.github.io/chemistry-in-daily-life/)
 
 ![HTML 演示工坊附帶的三頁互動簡報模板](assets/preview.jpg)
 
